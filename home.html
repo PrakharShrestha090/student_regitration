@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduReg | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="EduReg Logo" />
+      <div class="brand-text">
+        <h1>EduReg</h1>
+        <p class="muted small">Student Registration Portal</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="user-pill" id="userPill">
+        <div class="avatar" id="userAvatar" aria-hidden="true"></div>
+        <div>
+          <div class="user-name" id="userName">Student</div>
+          <div class="muted tiny" id="userId">ID</div>
+        </div>
+      </div>
+      <button class="btn btn-outline" id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="sidebar">
+      <button class="nav-link active" data-view="overview">Overview</button>
+      <button class="nav-link" data-view="catalog">Course Catalog</button>
+      <button class="nav-link" data-view="mycourses">My Registrations</button>
+      <button class="nav-link" data-view="schedule">Schedule</button>
+      <button class="nav-link" data-view="grades">Grades</button>
+      <button class="nav-link" data-view="attendance">Attendance</button>
+      <button class="nav-link" data-view="fees">Fees</button>
+      <button class="nav-link" data-view="library">Library</button>
+      <button class="nav-link" data-view="exams">Exam Schedule</button>
+      <button class="nav-link" data-view="calendar">Academic Calendar</button>
+      <button class="nav-link" data-view="profile">Profile</button>
+      <button class="nav-link" data-view="help">Help</button>
+    </nav>
+
+    <main class="content">
+      <!-- Overview -->
+      <section class="view" id="view-overview">
+        <div class="hero">
+          <div class="hero-text">
+            <h2>Welcome, <span id="welcomeName">Student</span> 👋</h2>
+            <p class="muted">Manage your course registrations, view schedule, grades, and update your profile.</p>
+            <div class="quick-actions">
+              <a href="#" class="chip" data-view-jump="catalog">Register Courses</a>
+              <a href="#" class="chip" data-view-jump="grades">View Grades</a>
+              <a href="#" class="chip" data-view-jump="schedule">See Schedule</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4 gap-md mt-md">
+          <div class="card stat">
+            <div class="stat-label">Registered Courses</div>
+            <div class="stat-value" id="statCourses">0</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Total Credits</div>
+            <div class="stat-value" id="statCredits">0</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">CGPA</div>
+            <div class="stat-value" id="statCGPA">0.0</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-label">Attendance</div>
+            <div class="stat-value" id="statAttendance">0%</div>
+          </div>
+        </div>
+
+        <div class="grid-2 gap-md mt-md">
+          <div class="card">
+            <h3>Announcements</h3>
+            <ul id="announcements" class="list list-divided"></ul>
+          </div>
+          <div class="card">
+            <h3>Upcoming Events</h3>
+            <ul id="upcoming" class="list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog -->
+      <section class="view hidden" id="view-catalog">
+        <div class="card">
+          <div class="flex-between mb-sm">
+            <h3>Course Catalog</h3>
+            <div class="muted small">Seats are updated live</div>
+          </div>
+
+          <div class="toolbar grid-4 gap-sm">
+            <input type="text" id="search" placeholder="Search by code, title, or instructor..." />
+            <select id="filterDept">
+              <option value="">All Departments</option>
+            </select>
+            <select id="filterLevel">
+              <option value="">All Levels</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="300">300</option>
+              <option value="400">400</option>
+            </select>
+            <select id="filterDay">
+              <option value="">Any Day</option>
+              <option value="Mon">Mon</option>
+              <option value="Tue">Tue</option>
+              <option value="Wed">Wed</option>
+              <option value="Thu">Thu</option>
+              <option value="Fri">Fri</option>
+            </select>
+          </div>
+
+          <div id="catalogList" class="list-cards mt-sm"></div>
+          <div id="catalogEmpty" class="muted small hidden mt-sm">No courses match your filters.</div>
+        </div>
+      </section>
+
+      <!-- My Courses -->
+      <section class="view hidden" id="view-mycourses">
+        <div class="card">
+          <div class="flex-between">
+            <h3>My Registrations</h3>
+            <div class="muted small">Max 21 credits per term</div>
+          </div>
+          <div id="myCoursesList" class="list-cards mt-sm"></div>
+          <div id="myCoursesEmpty" class="muted small mt-sm">You haven't registered any courses yet.</div>
+        </div>
+      </section>
+
+      <!-- Schedule -->
+      <section class="view hidden" id="view-schedule">
+        <div class="card">
+          <div class="flex-between">
+            <h3>Weekly Schedule</h3>
+            <button class="btn btn-outline small" id="printSchedule">Print</button>
+          </div>
+          <div class="schedule" id="scheduleGrid"></div>
+        </div>
+      </section>
+
+      <!-- Grades -->
+      <section class="view hidden" id="view-grades">
+        <div class="card">
+          <h3>Academic Performance</h3>
+          <div class="grid-3 gap-md mt-sm">
+            <div class="stat-card">
+              <div class="stat-label">Current CGPA</div>
+              <div class="stat-value-large" id="cgpaValue">0.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Semester GPA</div>
+              <div class="stat-value-large" id="sgpaValue">0.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Credits Completed</div>
+              <div class="stat-value-large" id="creditsCompleted">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-md">
+          <h3>Semester Grades</h3>
+          <div id="gradesTable" class="table-responsive mt-sm"></div>
+        </div>
+      </section>
+
+      <!-- Attendance -->
+      <section class="view hidden" id="view-attendance">
+        <div class="card">
+          <div class="flex-between mb-sm">
+            <h3>Attendance Tracker</h3>
+            <div class="muted small">Minimum 75% required</div>
+          </div>
+          <div id="attendanceList" class="attendance-grid"></div>
+        </div>
+      </section>
+
+      <!-- Fees -->
+      <section class="view hidden" id="view-fees">
+        <div class="card">
+          <h3>Fee Management</h3>
+          <div class="grid-3 gap-md mt-sm">
+            <div class="stat-card">
+              <div class="stat-label">Total Fees</div>
+              <div class="stat-value-large">₹<span id="feesTotal">0</span></div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-label">Paid</div>
+              <div class="stat-value-large">₹<span id="feesPaid">0</span></div>
+            </div>
+            <div class="stat-card danger">
+              <div class="stat-label">Due</div>
+              <div class="stat-value-large">₹<span id="feesDue">0</span></div>
+            </div>
+          </div>
+
+          <div class="fee-details mt-md" id="feeBreakdown"></div>
+        </div>
+      </section>
+
+      <!-- Library -->
+      <section class="view hidden" id="view-library">
+        <div class="card">
+          <h3>Library - Issued Books</h3>
+          <div id="libraryBooks" class="list-cards mt-sm"></div>
+          <div id="libraryEmpty" class="muted small mt-sm">No books currently issued.</div>
+        </div>
+      </section>
+
+      <!-- Exam Schedule -->
+      <section class="view hidden" id="view-exams">
+        <div class="card">
+          <h3>Upcoming Examinations</h3>
+          <div id="examSchedule" class="table-responsive mt-sm"></div>
+        </div>
+      </section>
+
+      <!-- Academic Calendar -->
+      <section class="view hidden" id="view-calendar">
+        <div class="card">
+          <h3>Academic Calendar - Spring 2026</h3>
+          <div id="calendarGrid" class="calendar-grid mt-sm"></div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="view hidden" id="view-profile">
+        <div class="card">
+          <h3>Profile</h3>
+          <form id="profileForm" class="grid-2 gap-md mt-sm">
+            <div class="field">
+              <label for="pfFullName">Full Name</label>
+              <input id="pfFullName" type="text" required />
+            </div>
+            <div class="field">
+              <label for="pfEmail">Email</label>
+              <input id="pfEmail" type="email" required />
+            </div>
+            <div class="field">
+              <label for="pfProgram">Program</label>
+              <input id="pfProgram" type="text" required />
+            </div>
+            <div class="field">
+              <label for="pfYear">Year of Study</label>
+              <select id="pfYear" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+
+            <div class="field-full">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <span id="profileSaved" class="badge hidden">Saved</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card mt-md">
+          <h3>Change Password</h3>
+          <form id="passwordForm" class="grid-3 gap-md mt-sm">
+            <div class="field">
+              <label for="currentPass">Current Password</label>
+              <input id="currentPass" type="password" required />
+            </div>
+            <div class="field">
+              <label for="newPass">New Password</label>
+              <input id="newPass" type="password" minlength="8" required />
+            </div>
+            <div class="field">
+              <label for="confirmNewPass">Confirm New Password</label>
+              <input id="confirmNewPass" type="password" minlength="8" required />
+            </div>
+            <div class="field-full">
+              <button type="submit" class="btn btn-outline">Update Password</button>
+              <div id="passwordMsg" class="muted small mt-xs"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Help -->
+      <section class="view hidden" id="view-help">
+        <div class="card">
+          <h3>Help & Support</h3>
+          <p class="muted">Need assistance with registration?</p>
+          <ul class="list">
+            <li>Email: <a href="mailto:support@edureg.example">support@edureg.example</a></li>
+            <li>Office Hours: Mon–Fri, 9am–5pm</li>
+            <li>FAQ: Seats update instantly. Conflicts are prevented automatically.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+
+</html>

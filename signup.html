@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-page="signup">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduReg | Sign Up</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <script defer src="app.js"></script>
+</head>
+
+<body class="auth-bg">
+  <header class="auth-header">
+    <a class="brand-link" href="index.html">
+      <img src="assets/logo.svg" alt="EduReg logo" />
+      <span>EduReg</span>
+    </a>
+  </header>
+
+  <main class="layout-center">
+    <div class="card card-lg card-elevated">
+      <h1 class="mb-xxs">Create your account</h1>
+      <p class="muted mb-md">Sign up with your details. You will use your Student ID to log in.</p>
+
+      <form id="signupForm" class="form grid-2 gap-md" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Jane Doe" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jane@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="studentId">Student ID (unique)</label>
+          <input id="studentId" name="studentId" type="text" placeholder="STU10234" required />
+        </div>
+
+        <div class="field">
+          <label for="program">Program</label>
+          <select id="program" name="program" required>
+            <option value="">Select program</option>
+            <option>BSc Computer Science</option>
+            <option>BSc Data Science</option>
+            <option>B.E Computer Science</option>
+            <option>B.E Electronics</option>
+            <option>B.E Mechanical</option>
+            <option>BBA</option>
+            <option>BA Economics</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="yearOfStudy">Year of Study</label>
+          <select id="yearOfStudy" name="yearOfStudy" required>
+            <option value="">Select year</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input id="dob" name="dob" type="date" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8"
+            required />
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-type your password"
+            minlength="8" required />
+        </div>
+
+        <div class="field-full">
+          <label class="checkbox">
+            <input type="checkbox" id="agree" required />
+            <span>I agree to the Terms and Privacy Policy</span>
+          </label>
+        </div>
+
+        <div class="field-full">
+          <button type="submit" class="btn btn-primary w-100">Create Account</button>
+          <p class="muted small mt-sm">
+            Already have an account?
+            <a class="link" href="login.html">Log in</a>
+          </p>
+          <div id="signupError" class="alert alert-danger hidden" role="alert" aria-live="assertive"></div>
+          <div id="signupSuccess" class="alert alert-success hidden" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="auth-footer muted small">
+    © <span id="year"></span> EduReg. All rights reserved.
+  </footer>
+</body>
+
+</html>

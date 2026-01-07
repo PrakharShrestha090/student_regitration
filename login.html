@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-page="login">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduReg | Log In</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <script defer src="app.js"></script>
+</head>
+
+<body class="auth-bg">
+  <header class="auth-header">
+    <a class="brand-link" href="index.html">
+      <img src="assets/logo.svg" alt="EduReg logo" />
+      <span>EduReg</span>
+    </a>
+  </header>
+
+  <main class="layout-center">
+    <div class="card card-md card-elevated">
+      <h1 class="mb-xxs">Welcome back</h1>
+      <p class="muted mb-md">Log in with your Student ID and password</p>
+
+      <form id="loginForm" class="form stack gap-sm" novalidate>
+        <div class="field">
+          <label for="loginStudentId">Student ID</label>
+          <input id="loginStudentId" name="studentId" type="text" autocomplete="username" placeholder="e.g., STU10234"
+            required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password"
+            placeholder="Enter your password" required />
+        </div>
+
+        <div class="field-inline">
+          <label class="checkbox">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember this device</span>
+          </label>
+          <a class="link small" href="#" id="fakeForgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Log In</button>
+
+        <p class="muted small mt-sm">
+          Don't have an account?
+          <a class="link" href="signup.html">Create one</a>
+        </p>
+
+        <div id="loginError" class="alert alert-danger hidden" role="alert" aria-live="assertive"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="auth-footer muted small">
+    © <span id="year"></span> EduReg. All rights reserved.
+  </footer>
+</body>
+
+</html>
